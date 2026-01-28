@@ -1,0 +1,65 @@
+<app-header />
+
+<!-- Featured Section with background image -->
+<section
+  class="featured-section"
+  [style.background-image]="'url(' + currentFeaturedMovieBackdropImage() + ')'"
+  style="background-size: cover; background-position: center; background-repeat: no-repeat"
+>
+  <div class="featured-content">
+    <h1 class="featured-title">{{ currentFeaturedMovie()?.title }}</h1>
+    <p class="featured-description">{{ currentFeaturedMovie()?.overview }}</p>
+    <div class="featured-buttons">
+      <!-- <button class="btn-watch">
+        Watch Now
+        <span>▶</span>
+      </button> -->
+      <button class="btn-details" [routerLink]="['/movie', currentFeaturedMovie()?.id]">
+        Details
+        <span>›</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Indicator Dots -->
+  <div class="indicator-dots">
+    @for (movie of featuredMovies(); track movie.id; let i= $index) {
+    <button
+      class="dot"
+      [class.active]="i === currentFeaturedMovieIndex()"
+      (click)="goToMovie(i)"
+      [attr.aria-label]="'Go to movie ' + (i + 1)"
+    ></button>
+    }
+  </div>
+</section>
+
+<!-- Movie Rows Section -->
+<div class="movie-rows">
+  <h2 class="section-title">Trending</h2>
+  <app-movie-row [movies]="trendingMovies()" />
+  <h2 class="section-title">Action</h2>
+  <app-movie-row [movies]="actionMovies()" />
+  <h2 class="section-title">Comedy</h2>
+  <app-movie-row [movies]="comedyMovies()" />
+  <h2 class="section-title">Drama</h2>
+  <app-movie-row [movies]="dramaMovies()" />
+  <h2 class="section-title">Romance</h2>
+  <app-movie-row [movies]="romanceMovies()" />
+  <h2 class="section-title">Horror</h2>
+  <app-movie-row [movies]="horrorMovies()" />
+  <h2 class="section-title">Science Fiction</h2>
+  <app-movie-row [movies]="scienceFictionMovies()" />
+  <h2 class="section-title">Animation</h2>
+  <app-movie-row [movies]="animationMovies()" />
+  <h2 class="section-title">Documentary</h2>
+  <app-movie-row [movies]="documentaryMovies()" />
+  <h2 class="section-title">War</h2>
+  <app-movie-row [movies]="warMovies()" />
+  <h2 class="section-title">Western</h2>
+  <app-movie-row [movies]="westernMovies()" />
+  <h2 class="section-title">Music</h2>
+  <app-movie-row [movies]="musicMovies()" />
+  <h2 class="section-title">Mystery</h2>
+  <app-movie-row [movies]="mysteryMovies()" />
+</div>

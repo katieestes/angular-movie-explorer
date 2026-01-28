@@ -1,0 +1,14 @@
+<div class="search-container">
+  <input
+    class="search-input"
+    type="text"
+    placeholder="Search for a movie"
+    [value]="searchQuery()"
+    (input)="searchQuery.set($any($event.target).value)"
+  />
+</div>
+<div class="search-results">
+  @for (movie of searchResults(); track movie.id) {
+  <app-movie-card [movie]="movie" />
+  }
+</div>

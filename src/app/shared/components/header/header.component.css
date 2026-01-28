@@ -1,0 +1,78 @@
+.app-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: linear-gradient(to bottom, rgba(2, 23, 46, 0.8) 0%, transparent 100%);
+  padding: 16px 32px;
+}
+
+.header-content {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.search-and-profile {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  align-items: center;
+  justify-content: end;
+  width: 100%;
+  padding-inline: 16px;
+}
+
+.logo {
+  height: 100px;
+  width: auto;
+}
+
+.search-icon {
+  font-size: 24px;
+  color: #fff;
+}
+
+.search-and-profile a {
+  text-decoration: none;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #e82aef;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+  margin-left: 16px;
+}
+
+.header-nav {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 50%;
+  padding-inline: 16px;
+}
+
+.header-nav a {
+  color: #fff;
+  text-decoration: none;
+  font-family: sans-serif;
+  /* margin-left: 16px; */
+  opacity: 0.5;
+}
+
+.header-nav a:hover {
+  opacity: 1;
+  cursor: default;
+}

@@ -1,0 +1,37 @@
+<app-header />
+
+<section
+  class="main-info-container"
+  [style.background-image]="'url(' + getBackdropUrl() + ')'"
+  style="background-size: cover; background-position: center; background-repeat: no-repeat"
+></section>
+<div class="movie-info-container">
+  <img class="movie-poster" [src]="getMoviePosterUrl()" alt="Movie Backdrop" />
+  <h1 class="movie-title">{{ movie()?.title }}</h1>
+  <div class="movie-info-row">
+    <div class="movie-info-item">
+      <h3 class="movie-rating">Rating</h3>
+      <p class="movie-rating-value">{{ movie()?.vote_average?.toFixed(1) ?? 'N/A' }} / 10</p>
+    </div>
+    <div class="movie-info-item">
+      <h3 class="movie-release-date">Release Date</h3>
+      <p class="movie-release-date-value">{{ movie()?.release_date ?? 'N/A' }}</p>
+    </div>
+  </div>
+  <div class="movie-overview">
+    <h3 class="movie-overview-title">Overview</h3>
+    <p class="movie-overview-value">{{ movie()?.overview ?? 'N/A' }}</p>
+  </div>
+  <div class="cast-list">
+    <h3 class="cast-list-title">Cast</h3>
+    <div class="cast-list-item">
+      @for (cast of credits()?.cast; track cast.id) {
+      <div class="cast-list-item-container">
+        <img class="cast-list-item-photo" [src]="getCastProfileUrl(cast)" alt="Cast Photo" />
+        <p class="cast-list-item-name">{{ cast.name }}</p>
+        <p class="cast-list-item-character">{{ cast.character }}</p>
+      </div>
+      }
+    </div>
+  </div>
+</div>
